@@ -5,7 +5,7 @@
    - Aset same-origin (ikon, dll): stale-while-revalidate
    - Permintaan lintas domain (Firebase API, font CDN) TIDAK di-cache
    ===================================================== */
-const CACHE_NAME = 'pcg-cache-v2';
+const CACHE_NAME = 'pcg-cache-v3';
 const PRECACHE = [
   './',
   './index.html',

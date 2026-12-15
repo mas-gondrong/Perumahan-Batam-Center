@@ -7,8 +7,8 @@
 <meta name="description" content="Portal informasi warga Perumahan Cipta Grup Batam Center: pengurus security, RW & RT, data blok, dan aspirasi warga.">
 <meta name="theme-color" content="#0b7a56">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -272,7 +272,12 @@ footer a{color:#7ee2b8;font-weight:700}
   .main-nav a.nav-admin{margin-left:0;text-align:center;justify-content:center}
   .hero{min-height:380px;padding:64px 20px}
   .fgrid{grid-template-columns:1fr}
-  .grid-menu{grid-template-columns:1fr}
+  .grid-menu{gap:12px}
+  .menu-card{flex-direction:column;padding:18px 16px}
+  .menu-card .ic{width:46px;height:46px;border-radius:12px}
+  .menu-card .ic svg{width:22px;height:22px}
+  .menu-card h3{font-size:.95rem}
+  .menu-card p{font-size:.8rem}
   .people-grid{grid-template-columns:repeat(2,1fr)}
   .welcome-card{flex-direction:column;padding:22px}
   .kontak-grid{grid-template-columns:1fr}
@@ -282,6 +287,9 @@ footer a{color:#7ee2b8;font-weight:700}
 }
 @media(max-width:430px){
   .people-grid{grid-template-columns:1fr}
+  .grid-menu{gap:10px}
+  .menu-card p{display:none}
+  .menu-card .go{margin-top:8px;font-size:.8rem}
 }
 </style>
 </head>
@@ -1215,7 +1223,7 @@ function adminHelpBody(){
     '<li><b>Aspirasi Warga.</b><br>Aspirasi yang dikirim warga masuk ke tab <b>Aspirasi Warga</b> dengan status <b>Baru</b>, dan langsung tampil di <b>Papan Aspirasi Warga</b> pada beranda. Ubah status menjadi <b>Diproses</b> atau <b>Selesai</b> lewat dropdown di tabel. Gunakan tombol <b>Sembunyikan</b> bila ada aspirasi yang tidak ingin ditampilkan publik.</li>' +
     '<li><b>Pengumuman &amp; banner.</b><br>Tab <b>Pengumuman</b> menerbitkan info resmi di beranda (maks 4 terbaru) dan mengganti <b>foto banner</b> beranda lewat URL.</li>' +
     '<li><b>Foto pengurus.</b><br>Unggah dari HP/PC (otomatis dimampatkan) atau tempel URL foto. Foto profil warga sebaiknya berukuran kecil agar loading cepat.</li>' +
-    '<li><b>Instalasi aplikasi (PWA).</b><br>Di Chrome/Android, tombol <b>Install Aplikasi</b> muncul otomatis di beranda (atau lewat menu browser → "Tambahkan ke layar utama"). Di iPhone/Safari: buka situs, tekan tombol <b>Share</b>, lalu pilih <b>Add to Home Screen</b>. File pendukung: <b>manifest.json</b>, <b>sw.js</b>, dan folder <b>icons/</b> — wajib berada di folder yang sama dengan index.html.</li>' +
+    '<li><b>Instalasi aplikasi (PWA).</b><br>Di Chrome/Android, tombol <b>Install Aplikasi</b> muncul otomatis di beranda (atau lewat menu browser → "Tambahkan ke layar utama"). Di iPhone/Safari: buka situs, tekan tombol <b>Share</b>, lalu pilih <b>Add to Home Screen</b>. File pendukung: <b>manifest.json</b>, <b>sw.js</b>, dan <b>icon-192.png</b>, <b>icon-512.png</b>, <b>icon-maskable-512.png</b> — semuanya wajib berada di folder yang sama dengan index.html.</li>' +
     '</ol></div>';
 }
 

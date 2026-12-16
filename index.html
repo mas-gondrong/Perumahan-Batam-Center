@@ -261,6 +261,15 @@ footer .fbrand{font-weight:800;color:#fff;font-size:1.02rem}
 footer .fsmall{font-size:.84rem}
 footer a{color:#7ee2b8;font-weight:700}
 
+/* ===== Perbaikan zoom/pinch: cegah peluuran horizontal ===== */
+html{overflow-x:hidden}
+img,canvas,video{max-width:100%}
+input,select,textarea{max-width:100%}
+.admin-two{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+.admin-two > *{min-width:0}
+.tscroll{max-width:100%}
+#qrCanvas{height:auto}
+
 /* ===== Fitur baru: piket, buku tamu, iuran, galeri, denah, lightbox ===== */
 .piket-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .piket-day{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
@@ -281,6 +290,10 @@ footer a{color:#7ee2b8;font-weight:700}
 .iuran-chip{background:var(--card);border:1.6px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center;font-weight:800}
 .iuran-chip .bl{font-size:.95rem}
 .iuran-chip .stx{display:block;margin-top:6px;font-size:.76rem;padding:4px 8px;border-radius:999px}
+.foto-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.foto-strip-item{flex:0 0 220px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;padding:0;text-align:left;cursor:pointer;font-family:inherit}
+.foto-strip-item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.foto-strip-item .fcap{display:block;padding:9px 12px;font-size:.82rem;font-weight:700;color:#26323d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iuran-lunas{border-color:#16a34a;background:#f0fdf4}
 .iuran-lunas .stx{background:#dcfce7;color:#166534}
 .iuran-belum{border-color:#fca5a5;background:#fef7f7}
@@ -488,10 +501,24 @@ footer a{color:#7ee2b8;font-weight:700}
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
         <div class="mc-txt">
           <h3>Laporan Kejadian</h3>
-          <p>Laporkan kejadian atau insiden keamanan di lingkungan kepada pengurus.</p>
-          <span class="go">Buat laporan →</span>
+          <p>Warga bisa melaporkan setiap kejadian kepada petugas security melalui forum ini.</p>
+          <span class="go">Buat Laporan →</span>
         </div>
       </a>
+      <a class="menu-card" href="#/pengumuman">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <div class="mc-txt">
+          <h3>Papan Pengumuman</h3>
+          <p>Pengumuman resmi dari pengurus untuk seluruh warga perumahan.</p>
+          <span class="go">Lihat pengumuman →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="sub-sep" id="secFoto">
+      <h2 class="sec-title with-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Foto Terbaru</h2>
+      <p class="sec-sub">Dokumentasi kegiatan terbaru dari pengurus. Ketuk foto untuk memperbesar — <a href="#/galeri">lihat semua di Galeri Kegiatan</a>.</p>
+      <div id="berandaFoto" class="foto-strip"></div>
     </div>
 
     <div class="sub-sep" id="secAnn">
@@ -618,6 +645,17 @@ footer a{color:#7ee2b8;font-weight:700}
       <p class="sec-sub">Semua aspirasi yang sudah dikirim warga beserta status penanganannya oleh pengurus.</p>
       <div id="aspDaftar"></div>
     </div>
+  </div>
+</section>
+
+<!-- ===== VIEW: PAPAN PENGUMUMAN ===== -->
+<section id="view-pengumuman" class="view">
+  <div class="wrap page">
+    <a class="backlink" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Kembali ke Beranda</a>
+    <h1>Papan Pengumuman</h1>
+    <p class="lead">Pengumuman resmi dari pengurus untuk seluruh warga Perumahan Cipta Grup. Hanya pengurus (admin) yang dapat menulis, mengedit, dan menghapus pengumuman melalui Dashboard Admin.</p>
+    <div id="noticePgm"></div>
+    <div id="pgmDaftar"></div>
   </div>
 </section>
 
@@ -3232,7 +3270,8 @@ function route(){
   return ({ '#/': 'beranda', '#/security': 'security', '#/rwrt': 'rwrt', '#/blok': 'blok',
             '#/aspirasi': 'aspirasi', '#/login': 'login', '#/admin': 'admin',
             '#/piket': 'piket', '#/bukutamu': 'bukutamu', '#/iuran': 'iuran',
-            '#/galeri': 'galeri', '#/denah': 'denah', '#/ekspor': 'ekspor', '#/insiden': 'insiden' })[h] || 'beranda';
+            '#/galeri': 'galeri', '#/denah': 'denah', '#/ekspor': 'ekspor', '#/insiden': 'insiden',
+            '#/pengumuman': 'pengumuman' })[h] || 'beranda';
 }
 function toggleNav(){ $id('mainNav').classList.toggle('open'); }
 function closeNav(){ $id('mainNav').classList.remove('open'); }
@@ -3265,6 +3304,7 @@ function renderDynamic(r){
   else if (r === 'denah') renderDenah();
   else if (r === 'ekspor') renderEkspor();
   else if (r === 'insiden') renderInsiden();
+  else if (r === 'pengumuman') renderPengumumanPage();
   else if (r === 'admin' && state.user) renderAdmin();
 }
 window.addEventListener('hashchange', renderCurrent);
@@ -3302,7 +3342,7 @@ function relistenErrored(){
 function onDbChange(key){
   const r = route();
   if (!state.user || r !== 'admin') {
-    if (r === 'beranda' && (key === 'pengumuman' || key === 'kontak' || key === 'pengaturan')) renderBeranda();
+    if (r === 'beranda' && (key === 'pengumuman' || key === 'kontak' || key === 'pengaturan' || key === 'galeri')) renderBeranda();
     else if (r === 'aspirasi' && key === 'aspirasi') renderAspirasiDaftar();
     else if (r === key) renderPeoplePage(key);
     else if (r === 'piket' && key === 'piket') renderPiket();
@@ -3310,6 +3350,7 @@ function onDbChange(key){
     else if (r === 'galeri' && key === 'galeri') renderGaleri();
     else if (r === 'denah' && key === 'blok') renderDenah();
     else if (r === 'ekspor' && key === 'aspirasi') renderEkspor();
+    else if (r === 'pengumuman' && key === 'pengumuman') renderPengumumanPage();
     else if (r === 'insiden' && key === 'insiden') renderInsiden();
     return;
   }
@@ -3339,6 +3380,19 @@ function renderBeranda(){
         '<div class="adate">' + fmtDate(a.tanggal) + '</div><p>' + esc(a.isi || '') + '</p></div></div>';
     }).join('');
   }
+  const secF = $id('secFoto'), boxF = $id('berandaFoto');
+  if (DB_OK === false || state.err.galeri || !state.loaded.galeri) {
+    secF.classList.add('hidden'); boxF.innerHTML = '';
+  } else {
+    const gal = toList(state.data.galeri).sort((a, b) => (b.tanggal || 0) - (a.tanggal || 0));
+    state.galeriList = gal;
+    secF.classList.toggle('hidden', !gal.length);
+    boxF.innerHTML = gal.slice(0, 6).map(function(g, i){
+      return '<button type="button" class="foto-strip-item" onclick="openLightbox(' + i + ')">' +
+        '<img src="' + esc(g.foto) + '" alt="' + esc(g.judul || 'Foto kegiatan') + '" loading="lazy">' +
+        '<span class="fcap">' + esc(g.judul || 'Kegiatan') + '</span></button>';
+    }).join('');
+  }
   const secK = $id('secKontak'), boxK = $id('berandaKontak');
   if (DB_OK === false) { secK.classList.remove('hidden'); boxK.innerHTML = dbErrNotice(); }
   else if (state.err.kontak) { secK.classList.remove('hidden'); boxK.innerHTML = rulesNotice(); }
@@ -3352,6 +3406,23 @@ function renderBeranda(){
         (th ? '<a class="ktel" href="tel:' + esc(th) + '">' + esc(k.telepon) + '</a>' : '') + '</div></div>';
     }).join('');
   }
+}
+
+/* ================= HALAMAN PAPAN PENGUMUMAN (PUBLIK) ================= */
+function renderPengumumanPage(){
+  const nz = $id('noticePgm'), box = $id('pgmDaftar');
+  if (!box) return;
+  if (DB_OK === false) { nz.innerHTML = dbErrNotice(); box.innerHTML = ''; return; }
+  if (state.err.pengumuman) { nz.innerHTML = rulesNotice(); box.innerHTML = ''; return; }
+  if (!state.loaded.pengumuman) { nz.innerHTML = loadNotice(); box.innerHTML = ''; return; }
+  nz.innerHTML = '';
+  const list = toList(state.data.pengumuman).sort(function(a, b){ return (b.tanggal || 0) - (a.tanggal || 0); });
+  box.innerHTML = list.length ? list.map(function(a){
+    const isNew = (Date.now() - (a.tanggal || 0)) < 7 * 86400000;
+    return '<div class="ann-item"><div class="aic">' + IC_BELL + '</div><div>' +
+      '<h3>' + esc(a.judul || '(tanpa judul)') + (isNew ? ' <span class="tag-new">BARU</span>' : '') + '</h3>' +
+      '<div class="adate">' + fmtDate(a.tanggal) + '</div><p>' + esc(a.isi || '') + '</p></div></div>';
+  }).join('') : emptyHtml('Belum ada pengumuman. Pengumuman resmi dari pengurus akan tampil di sini.');
 }
 
 function aspPublicCard(a){
